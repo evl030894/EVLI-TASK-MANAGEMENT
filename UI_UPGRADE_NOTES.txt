@@ -1,0 +1,32 @@
+HOTEL OPERATIONS - UI UPGRADE (v25 interface)
+=============================================
+Install: copy these 9 files over the same paths in your hotel_operations_system folder (Replace; components/ui.py is new),
+then restart with Restart_Hotel_Task_System.bat. No database, service, permission or workflow code was changed. Your data is not touched.
+Rollback: keep a copy of the 9 originals before replacing, and put them back.
+
+WHAT CHANGED
+- assets/style.css            New design system (colors, type, spacing, cards, inputs, tabs, badges). Old class names still work, so every
+                              other module picks up the new look automatically.
+- components/sidebar.py       Brand block, icons, "Main dashboard" always open, other sections collapsible (opens on the current page),
+                              active page highlighted, user card with Password / Sign out.
+- components/header.py        New top bar on every page: breadcrumb, title, date, notifications, + New task, user avatar.
+- components/ui.py (new)      HTML building blocks (icons, KPI card, sparkline, avatar). No Streamlit import.
+- modules/task_center/dashboard.py
+                              KPI cards with icon, progress bar, 14-day trend line and change chip; "Needs attention" strip;
+                              one-row filter bar + "More filters"; search box; Table/Board switch; status cells tinted like badges;
+                              first column pinned; filter chips. Calculations, drill-downs, exports and click-to-open are unchanged.
+- components/tables.py        Status/priority/SLA cell tinting (style_status); badge text is now HTML-escaped.
+- components/charts.py        Cleaner charts (left-aligned titles, light grid, legend on top, new palette).
+- app.py                      New two-panel sign-in page (the old card div never actually wrapped the form).
+- .streamlit/config.toml      Theme colors, including a dark sidebar theme.
+
+BEHAVIOUR NOTES
+- Fixed: sidebar "Change Password" now opens the password page (v24 reset it to the first page).
+- The "Showing N requests" line now says "(incl. N cancelled)" because the KPI cards exclude cancelled requests and the list does not.
+- Fonts are system fonts (Segoe UI on Windows) so nothing is downloaded - fine on an offline hotel LAN.
+- Needs Streamlit >= 1.46 (your .venv has 1.68). Older versions fall back to plain widgets where possible.
+
+NOT IN THE MOCKUP / NOT ADDED
+- Calendar view and the global top search: the app has no calendar data view or global search to connect them to, so they were not faked.
+  The table search box and the Table/Board switch are real.
+- Avatars in table rows: Streamlit tables are drawn on a canvas and cannot hold images/HTML, so status cells are tinted instead of pills.

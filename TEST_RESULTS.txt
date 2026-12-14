@@ -1,0 +1,9 @@
+Release 2 test run (sandbox: Python 3.12, real SQLite, fake Streamlit/Plotly harness)
+126 tests, all passing  =  96 original (3 updated for intentionally changed rules) + 30 new (tests/test_central.py)
+NOT executed in the sandbox (not installed / no network): real Streamlit rendering, Plotly output, PostgreSQL,
+SQLAlchemy engine path, Argon2, run.bat.  Run verify_environment.bat --ui on the hotel PC.
+Run:  python -m unittest discover -s tests -t .
+
+==== Engineering upgrade (V24 Room History & Maintenance Monitoring) ====
+python -m unittest discover -s tests -t .   ->  248 tests, all passing (196 existing + 37 Engineering + 15 corrections / master files)
+Not run here: a real Streamlit browser session and a live PostgreSQL server (see CHANGELOG_v24_ENGINEERING.md / docs).
